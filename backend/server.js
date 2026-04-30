@@ -1,5 +1,6 @@
 // backend/server.js
 require('dotenv').config();          // Load .env variables FIRST
+
 const express   = require('express');
 const cors      = require('cors');
 const path      = require('path');
@@ -12,11 +13,16 @@ const commentRoutes = require('./routes/comment.routes');
 const adminRoutes   = require('./routes/admin.routes');
 
 const app = express();
-connectDB();   // Connect to MongoDB
+
+// ── Connect to MongoDB ─────────────────────────────────────────
+connectDB();
 
 // ── Middleware ─────────────────────────────────────────────────
-// Allow React dev servers (3000 and 3001) to call this backend
-const allowedOrigins = ["http://localhost:3000", "http://localhost:3001"];
+// Allow React (port 3000) to call this server
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://ricothefolio.netlify.app"
+];
 
 app.use(cors({
   origin: function (origin, callback) {
@@ -33,6 +39,7 @@ app.use(cors({
 app.use(express.json());
 
 // Serve uploaded image files as public URLs
+// e.g. http://localhost:5000/uploads/my-image.jpg
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // ── Routes ────────────────────────────────────────────────────
@@ -43,6 +50,7 @@ app.use('/api/admin',    adminRoutes);
 
 // ── Start Server ──────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
+
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`✅ Server is running on http://localhost:${PORT}`);
 });

@@ -1,7 +1,7 @@
 // backend/seedAdmin.js
 require('dotenv').config();
 const connectDB = require('./config/db');
-const User      = require('./models/User');
+const User = require('./models/User');
 
 (async () => {
   try {
@@ -11,16 +11,17 @@ const User      = require('./models/User');
     const deleted = await User.deleteOne({ email: 'admin@thefolio.com' });
     console.log('Deleted existing admin:', deleted.deletedCount);
 
+    // Create new admin with plain text password
     const user = await User.create({
-      name:     'TheFolio Admin',
-      email:    'admin@thefolio.com',
-      password: 'Admin@123', // match your log output
-      role:     'admin',
+      name: 'TheFolio Admin',
+      email: 'admin@thefolio.com',
+      password: 'Admin@123',   // stored as plain text
+      role: 'admin',
     });
 
     console.log('Admin account created successfully!');
     console.log('Email:    admin@thefolio.com');
-    console.log('Password: Admin@123');n
+    console.log('Password: Admin@123'); // this is the password you’ll use to log in
     console.log('User ID:', user._id);
 
     process.exit(0);
