@@ -5,11 +5,11 @@
 }
 
 body {
-  font-family: Georgia, 'Times New Roman', serif; /* bookish serif font */
+  font-family: 'Poppins', 'Montserrat', sans-serif; /* modern café vibe */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #fdf6e3; /* parchment tone */
-  color: #3e2723; /* deep brown for text */
+  background-color: #f5efe6; /* latte cream */
+  color: #3e2a1f; /* espresso brown */
 }
 
 code {
@@ -32,24 +32,25 @@ button {
   cursor: pointer;
   border: none;
   outline: none;
-  background-color: #6b4226; /* leather brown */
+  background-color: #6f4e37; /* espresso brown */
   color: #fff;
   padding: 10px 16px;
   border-radius: 6px;
   font-weight: bold;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, transform 0.2s;
 }
 
 button:hover {
-  background-color: #4e342e; /* darker brown */
+  background-color: #4b2e20; /* darker roast */
+  transform: translateY(-2px); /* subtle lift */
 }
 
 input, textarea, select {
   font-family: inherit;
-  border: 1px solid #ccc;
+  border: 1px solid #c7b299; /* cappuccino beige */
   border-radius: 6px;
   padding: 10px;
-  background-color: #fffefc; /* light paper tone */
+  background-color: #fffdf8; /* latte foam */
 }
 
 .error-msg {
@@ -68,4 +69,23 @@ input, textarea, select {
   background-color: #e8f5e9;
   border-radius: 4px;
   border-left: 4px solid #2e7d32;
+}
+
+/* Extra coffee shop touches */
+header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #6f4e37; /* espresso */
+}
+
+footer {
+  background-color: #6f4e37;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.nav-menu li a.active {
+  border-bottom: 2px solid #c7b299; /* cappuccino accent */
 }

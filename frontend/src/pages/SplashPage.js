@@ -36,11 +36,11 @@ function SplashPage() {
   if (!showContent) {
     return (
       <div className={`loader-container ${fade ? "fade-out" : ""}`}>
-        <div className="logo">📚</div>
-        <h1>Kier Reading Blog</h1>
+        <div className="logo">☕</div>
+        <h1>Coffee Shop Blog</h1>
         <div className="spinner"></div>
         <div className="loading-text">
-          Opening a new chapter<span className="dots">{dots}</span>
+          Brewing fresh stories<span className="dots">{dots}</span>
         </div>
       </div>
     );
@@ -48,10 +48,10 @@ function SplashPage() {
 
   return (
     <div className="splash-page">
-      <h1>Welcome to Library</h1>
+      <h1>Welcome to the Café</h1>
       <p>
-        A cozy reading blog where members share book reviews, literary journeys,
-        tips for building reading habits, and community inspiration.
+        A cozy coffee blog where members share brewing tips, café journeys,
+        latte art inspiration, and community stories over a cup of coffee.
       </p>
       <div className="splash-actions">
         <Link to="/home" className="btn-primary">Browse Posts</Link>
@@ -62,7 +62,7 @@ function SplashPage() {
           </>
         )}
         {user && (
-          <Link to="/create-post" className="btn-secondary">Share a Book Review</Link>
+          <Link to="/create-post" className="btn-secondary">Share a Coffee Story</Link>
         )}
       </div>
     </div>

@@ -30,7 +30,7 @@ const RegisterPage = () => {
   return (
     <div>
       <header>
-        <div className="logo">📚 Reading Blog</div>
+        <div className="logo">☕ Coffee Shop Blog</div>
         <nav>
           <ul className="nav-menu">
             <li><NavLink to="/home">Home</NavLink></li>
@@ -42,8 +42,8 @@ const RegisterPage = () => {
       </header>
 
       <main className="register-page">
-        <h2>Create Your Reading Account</h2>
-        <p>Join our book community to share reviews, stories, and inspiration!</p>
+        <h2>Create Your Coffee Account</h2>
+        <p>Join our coffee community to share brews, café stories, and brewing tips!</p>
 
         {error && <p className="error-msg">{error}</p>}
         {success && <p className="success-msg">{success}</p>}
@@ -82,8 +82,8 @@ const RegisterPage = () => {
       </main>
 
       <footer>
-        <p>Contact: email@example.com | Phone: (000) 000-0000</p>
-        <p>© 2026 Reading Blog</p>
+        <p>Contact: coffee@example.com | Phone: (000) 000-0000</p>
+        <p>© 2026 Coffee Shop Blog</p>
       </footer>
     </div>
   );

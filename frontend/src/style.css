@@ -1,15 +1,15 @@
 /* ===== Base Styles ===== */
 body {
-  font-family: Georgia, "Times New Roman", serif; /* bookish serif font */
+  font-family: 'Poppins', 'Montserrat', sans-serif; /* modern café vibe */
   margin: 0;
-  background-color: #fdf6e3; /* parchment tone */
-  color: #3e2723; /* deep brown */
+  background-color: #f5efe6; /* latte cream */
+  color: #3e2a1f; /* espresso brown */
   transition: background-color 0.3s, color 0.3s;
 }
 
 body.dark-mode {
-  background-color: #1c1c1c;
-  color: #f5f5f5;
+  background-color: #1c1c1c; /* dark roast */
+  color: #f5f5f5; /* milk foam */
 }
 
 /* ===== Header & Navigation ===== */
@@ -18,14 +18,14 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 15px 30px;
-  background-color: #3e2723; /* deep brown */
-  color: #d4af37; /* golden accent */
+  background-color: #6f4e37; /* espresso */
+  color: #f5efe6; /* latte cream accent */
 }
 
 .logo {
   font-size: 1.8rem;
   font-weight: bold;
-  color: #6b4226; /* leather brown */
+  color: #c7b299; /* cappuccino beige */
 }
 
 .nav-menu {
@@ -36,18 +36,18 @@ header {
 
 .nav-menu li a {
   text-decoration: none;
-  color: #d4af37;
+  color: #f5efe6;
   font-weight: 500;
 }
 
 .nav-menu li a.active {
-  border-bottom: 2px solid #6b4226;
+  border-bottom: 2px solid #c7b299;
 }
 
 /* ===== Hero Section ===== */
 .hero {
-  background: url("https://images.unsplash.com/photo-1512820790803-83ca734da794") center/cover no-repeat;
-  color: white;
+  background: url("https://images.unsplash.com/photo-1509042239860-f550ce710b93") center/cover no-repeat;
+  color: #fff;
   padding: 80px 20px;
   text-align: center;
 }
@@ -70,32 +70,32 @@ header {
 }
 
 .preview {
-  background-color: #fdf6e3;
+  background-color: #fffdf8; /* latte foam */
   padding: 20px;
   border-radius: 8px;
   flex: 1;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  border-left: 6px solid #6b4226;
+  border-left: 6px solid #6f4e37;
 }
 
 .preview h2 {
-  color: #3e2723;
+  color: #3e2a1f;
 }
 
 .preview a {
   text-decoration: none;
-  color: #6b4226;
+  color: #6f4e37;
   font-weight: bold;
 }
 
 /* ===== Highlights Section ===== */
 .highlights {
   padding: 30px;
-  background-color: #d4af37; /* golden parchment highlight */
+  background-color: #c7b299; /* cappuccino beige highlight */
 }
 
 .highlights h2 {
-  color: #3e2723;
+  color: #3e2a1f;
 }
 
 .highlights ul {
@@ -115,11 +115,11 @@ header {
 }
 
 .post-card {
-  background-color: #fdf6e3;
+  background-color: #fffdf8;
   padding: 15px;
   border-radius: 8px;
   box-shadow: 0 3px 5px rgba(0,0,0,0.1);
-  border-top: 4px solid #6b4226;
+  border-top: 4px solid #6f4e37;
 }
 
 .post-card img {
@@ -129,14 +129,14 @@ header {
 
 .post-card h3 {
   margin: 10px 0;
-  color: #3e2723;
+  color: #3e2a1f;
 }
 
 /* ===== Forms (Contact & Register) ===== */
 .contact-form, .register-page {
   max-width: 500px;
   margin: 40px auto;
-  background-color: #fdf6e3;
+  background-color: #fffdf8;
   padding: 25px;
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -144,7 +144,7 @@ header {
 
 .contact-form h2, .register-page h2 {
   text-align: center;
-  color: #6b4226;
+  color: #6f4e37;
 }
 
 form {
@@ -160,7 +160,7 @@ form label {
 form input, form textarea {
   margin: 5px 0;
   padding: 10px;
-  border: 1px solid #ccc;
+  border: 1px solid #c7b299;
   border-radius: 6px;
   background-color: #fffefc;
 }
@@ -168,7 +168,7 @@ form input, form textarea {
 form button, form input[type="submit"] {
   margin-top: 15px;
   padding: 12px;
-  background-color: #6b4226;
+  background-color: #6f4e37;
   color: white;
   border: none;
   cursor: pointer;
@@ -190,11 +190,11 @@ form button, form input[type="submit"] {
 .box {
   max-width: 600px;
   margin: 30px auto;
-  background-color: #fdf6e3;
+  background-color: #fffdf8;
   padding: 20px;
   border-radius: 8px;
   text-align: center;
-  border-left: 6px solid #6b4226;
+  border-left: 6px solid #6f4e37;
 }
 
 .choice {
@@ -212,7 +212,7 @@ form button, form input[type="submit"] {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: linear-gradient(to right, #6b4226, #3e2723);
+  background: linear-gradient(to right, #6f4e37, #3e2a1f);
   color: white;
   transition: opacity 0.5s;
 }
@@ -223,7 +223,7 @@ form button, form input[type="submit"] {
 
 .spinner {
   border: 4px solid rgba(255,255,255,0.3);
-  border-top: 4px solid #d4af37;
+  border-top: 4px solid #c7b299;
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -237,7 +237,7 @@ form button, form input[type="submit"] {
 
 .loading-text {
   font-size: 1.2rem;
-  color: #d4af37;
+  color: #c7b299;
 }
 
 .splash-page {
@@ -259,21 +259,21 @@ form button, form input[type="submit"] {
 }
 
 .btn-primary {
-  background-color: #6b4226;
+  background-color: #6f4e37;
   color: white;
 }
 
 .btn-secondary {
-  background-color: #3e2723;
-  color: #d4af37;
+  background-color: #3e2a1f;
+  color: #c7b299;
 }
 
 /* ===== Footer ===== */
 footer {
   text-align: center;
   padding: 20px;
-  background-color: #3e2723;
-  color: #d4af37;
+  background-color: #3e2a1f;
+  color: #c7b299;
   margin-top: 40px;
 }
 
@@ -282,7 +282,7 @@ footer {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  background-color: #6b4226;
+  background-color: #6f4e37;
   color: white;
   border: none;
   padding: 12px 18px;
