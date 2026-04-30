@@ -11,13 +11,15 @@ const User = require('./models/User');
     const deleted = await User.deleteOne({ email: 'admin@thefolio.com' });
     console.log('Deleted existing admin:', deleted.deletedCount);
 
-    // Create new admin with plain text password
-    const user = await User.create({
+    // Create new admin (password will be hashed by pre-save hook)
+    const user = new User({
       name: 'TheFolio Admin',
       email: 'admin@thefolio.com',
-      password: 'Admin@123',   // stored as plain text
+      password: 'Admin@123',  // plain here, but will be hashed automatically
       role: 'admin',
     });
+
+    await user.save(); // 👈 triggers pre-save hook
 
     console.log('Admin account created successfully!');
     console.log('Email:    admin@thefolio.com');

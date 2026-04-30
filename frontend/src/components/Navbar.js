@@ -1,37 +1,82 @@
 // frontend/src/components/Navbar.js
-import { Link, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+
 const Navbar = () => {
-  const { user, logout } = useAuth();
+  const { user, logout } = useAuth() || {};
   const navigate = useNavigate();
+
   const handleLogout = () => {
     logout();
     navigate('/');
   };
+
   return (
-    <nav className='navbar'>
-      <div className='navbar-brand'>
-        <Link to='/'>TheFolio</Link>
-      </div>
-      <div className='navbar-links'>
-        <Link to='/home'>Home</Link>
-        {!user && (
-          <>
-            <Link to='/login'>Login</Link>
-            <Link to='/register'>Register</Link>
-          </>
-        )}
-        {user && (
-          <>
-            <Link to='/create-post'>Write Post</Link>
-            <Link to='/profile'>Profile</Link>
-            {user.role === 'admin' && <Link to='/admin'>Admin</Link>}
-            <button onClick={handleLogout} 
-className='btn-logout'>Logout</button>
-          </>
-        )}
-      </div>
-    </nav>
+    <header className="navbar">
+      <div className="logo">☕ Coffee Shop Blog</div>
+      <nav>
+        <ul className="nav-menu">
+          <li>
+            <NavLink to="/home" className={({ isActive }) => (isActive ? "active" : "")}>
+              Home
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/about" className={({ isActive }) => (isActive ? "active" : "")}>
+              About
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/contact" className={({ isActive }) => (isActive ? "active" : "")}>
+              Contact
+            </NavLink>
+          </li>
+
+          {!user && (
+            <>
+              <li>
+                <NavLink to="/login" className={({ isActive }) => (isActive ? "active" : "")}>
+                  Login
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/register" className={({ isActive }) => (isActive ? "active" : "")}>
+                  Register
+                </NavLink>
+              </li>
+            </>
+          )}
+
+          {user && (
+            <>
+              <li>
+                <NavLink to="/create-post" className={({ isActive }) => (isActive ? "active" : "")}>
+                  Write Post
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/profile" className={({ isActive }) => (isActive ? "active" : "")}>
+                  Profile
+                </NavLink>
+              </li>
+              {user.role === "admin" && (
+                <li>
+                  <NavLink to="/admin" className={({ isActive }) => (isActive ? "active" : "")}>
+                    Admin
+                  </NavLink>
+                </li>
+              )}
+              <li>
+                <button onClick={handleLogout} className="btn-logout">
+                  Logout
+                </button>
+              </li>
+            </>
+          )}
+        </ul>
+      </nav>
+    </header>
   );
 };
+
 export default Navbar;
