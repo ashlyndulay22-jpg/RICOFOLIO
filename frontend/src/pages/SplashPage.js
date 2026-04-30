@@ -1,0 +1,72 @@
+// frontend/src/pages/SplashPage.js
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import "../style.css";
+
+function SplashPage() {
+  const [dots, setDots] = useState("");
+  const [fade, setFade] = useState(false);
+  const [showContent, setShowContent] = useState(false);
+  const { user } = useAuth();
+
+  useEffect(() => {
+    let dotCount = 0;
+
+    const dotInterval = setInterval(() => {
+      dotCount = (dotCount + 1) % 4;
+      setDots(".".repeat(dotCount));
+    }, 500);
+
+    const timer = setTimeout(() => {
+      clearInterval(dotInterval);
+      setFade(true);
+
+      setTimeout(() => {
+        setShowContent(true);
+      }, 500);
+    }, 3000);
+
+    return () => {
+      clearInterval(dotInterval);
+      clearTimeout(timer);
+    };
+  }, []);
+
+  if (!showContent) {
+    return (
+      <div className={`loader-container ${fade ? "fade-out" : ""}`}>
+        <div className="logo">📚</div>
+        <h1>Kier Reading Blog</h1>
+        <div className="spinner"></div>
+        <div className="loading-text">
+          Opening a new chapter<span className="dots">{dots}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="splash-page">
+      <h1>Welcome to Library</h1>
+      <p>
+        A cozy reading blog where members share book reviews, literary journeys,
+        tips for building reading habits, and community inspiration.
+      </p>
+      <div className="splash-actions">
+        <Link to="/home" className="btn-primary">Browse Posts</Link>
+        {!user && (
+          <>
+            <Link to="/register" className="btn-secondary">Create Account</Link>
+            <Link to="/login" className="btn-secondary">Login</Link>
+          </>
+        )}
+        {user && (
+          <Link to="/create-post" className="btn-secondary">Share a Book Review</Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default SplashPage;
