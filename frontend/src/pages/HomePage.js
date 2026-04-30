@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import API from "../api/axios";
 import "../style.css";
 
@@ -39,43 +39,18 @@ function HomePage() {
     }
   }, [darkMode]);
 
-  if (loading) return <p>Loading reading posts...</p>;
+  if (loading) return <p>Loading coffee posts...</p>;
 
   return (
     <div>
       <header>
-        <div className="logo">📚 Reading Blog</div>
-        <nav>
-          <ul className="nav-menu">
-            <li>
-              <NavLink to="/home" className={({ isActive }) => isActive ? "active" : ""}>
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/about" className={({ isActive }) => isActive ? "active" : ""}>
-                About
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/contact" className={({ isActive }) => isActive ? "active" : ""}>
-                Contact
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/register" className={({ isActive }) => isActive ? "active" : ""}>
-                Register
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
       </header>
 
       <section className="hero">
         <div className="hero-text">
-          <h1 style={{ textAlign: "center" }}>Welcome to the Library</h1>
+          <h1 style={{ textAlign: "center" }}>Welcome to the Café</h1>
           <p style={{ textAlign: "center" }}>
-            Sharing book reviews, reading journeys, and literary inspiration
+            Sharing coffee stories, brewing tips, and café inspiration
           </p>
         </div>
       </section>
@@ -83,31 +58,31 @@ function HomePage() {
       <main>
         <div className="preview-container">
           <div className="preview">
-            <h2>About My Journey</h2>
-            <p>Discover how I fell in love with reading and literature.</p>
+            <h2>About My Coffee Journey</h2>
+            <p>Discover how I fell in love with coffee culture.</p>
             <Link to="/about">Read More →</Link>
           </div>
 
           <div className="preview">
             <h2>Connect & Share</h2>
-            <p>Find useful resources and ways to reach out.</p>
+            <p>Find useful coffee resources and ways to reach out.</p>
             <Link to="/contact">Explore →</Link>
           </div>
 
           <div className="preview">
             <h2>Join the Community</h2>
-            <p>Sign up to share your favorite books and ideas.</p>
+            <p>Sign up to share your favorite brews and café stories.</p>
             <Link to="/register">Register →</Link>
           </div>
         </div>
 
         <section className="highlights">
-          <h2>Reading Highlights</h2>
+          <h2>Coffee Highlights</h2>
           <ul>
-            <li>Classic literature reviews</li>
-            <li>Modern novels and trending titles</li>
-            <li>Author spotlights and interviews</li>
-            <li>Tips for building a reading habit</li>
+            <li>Espresso and latte art guides</li>
+            <li>Cold brew and pour‑over tutorials</li>
+            <li>Café spotlights and barista interviews</li>
+            <li>Tips for brewing at home</li>
           </ul>
         </section>
 
@@ -115,35 +90,35 @@ function HomePage() {
           <h2>Latest Posts</h2>
           {posts.length === 0 ? (
             <div className="posts-grid">
-              {/* Sample reading cards */}
+              {/* Sample coffee cards */}
               <div className="post-card">
                 <img
-                  src="https://images.unsplash.com/photo-1512820790803-83ca734da794"
-                  alt="Bookshelf"
+                  src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"
+                  alt="Espresso"
                 />
-                <h3>Classic Novel Review</h3>
-                <p>Exploring timeless themes in world literature.</p>
-                <small>By Jade · April 5, 2026</small>
+                <h3>Espresso Basics</h3>
+                <p>Exploring the art of pulling the perfect shot.</p>
+                <small>By Rico · April 5, 2026</small>
               </div>
 
               <div className="post-card">
                 <img
-                  src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f"
-                  alt="Reading"
+                  src="https://images.unsplash.com/photo-1511920170033-f8396924c348"
+                  alt="Latte Art"
                 />
-                <h3>Modern Reading Culture</h3>
-                <p>How digital platforms are reshaping the way we read.</p>
-                <small>By Jade · April 1, 2026</small>
+                <h3>Latte Art Culture</h3>
+                <p>How baristas turn coffee into creative canvases.</p>
+                <small>By Rico · April 1, 2026</small>
               </div>
 
               <div className="post-card">
                 <img
-                  src="https://images.unsplash.com/photo-1528209392022-6c4f7f1f1f4a"
-                  alt="Library"
+                  src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9"
+                  alt="Pour Over"
                 />
-                <h3>Tips for Daily Reading</h3>
-                <p>Simple ways to make reading a daily habit.</p>
-                <small>By Jade · April 15, 2026</small>
+                <h3>Home Brewing Tips</h3>
+                <p>Simple ways to elevate your daily coffee ritual.</p>
+                <small>By Rico · April 15, 2026</small>
               </div>
             </div>
           ) : (
@@ -176,8 +151,8 @@ function HomePage() {
       </button>
 
       <footer>
-        <p>Contact: email@example.com | Phone: (000) 000-0000</p>
-        <p>© 2026 Reading Blog</p>
+        <p>Contact: coffee@example.com | Phone: (000) 000-0000</p>
+        <p>© 2026 Coffee Shop Blog</p>
       </footer>
     </div>
   );

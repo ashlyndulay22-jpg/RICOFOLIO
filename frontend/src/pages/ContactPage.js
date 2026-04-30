@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import "../style.css";
-import { NavLink } from "react-router-dom";
 
 function ContactPage() {
   const [name, setName] = useState("");
@@ -43,20 +42,11 @@ function ContactPage() {
   return (
     <div>
       <header>
-        <div className="logo">📚 Reading Blog</div>
-        <nav>
-          <ul className="nav-menu">
-            <li><NavLink to="/home" className={({isActive}) => isActive ? "active" : ""}>Home</NavLink></li>
-            <li><NavLink to="/about" className={({isActive}) => isActive ? "active" : ""}>About</NavLink></li>
-            <li><NavLink to="/contact" className={({isActive}) => isActive ? "active" : ""}>Contact</NavLink></li>
-            <li><NavLink to="/register" className={({isActive}) => isActive ? "active" : ""}>Register</NavLink></li>
-          </ul>
-        </nav>
       </header>
 
       <main className="contact-form">
         <h2>Get in Touch</h2>
-        <p>Want to share your favorite book, ask a question, or talk about reading journeys? Fill out the form below!</p>
+        <p>Want to share your favorite brew, ask a question, or talk about coffee journeys? Fill out the form below!</p>
 
         <form onSubmit={handleSubmit}>
           <label>Full Name</label>
@@ -88,7 +78,7 @@ function ContactPage() {
       </main>
 
       <section className="resources">
-        <h2>Reading Resources</h2>
+        <h2>Coffee Resources</h2>
         <table>
           <thead>
             <tr>
@@ -98,16 +88,16 @@ function ContactPage() {
           </thead>
           <tbody>
             <tr>
-              <td>Project Gutenberg</td>
-              <td>Free access to thousands of classic books online.</td>
+              <td>Perfect Daily Grind</td>
+              <td>Articles and guides on specialty coffee culture.</td>
             </tr>
             <tr>
-              <td>Goodreads</td>
-              <td>Community reviews, recommendations, and reading lists.</td>
+              <td>Sprudge</td>
+              <td>Global coffee news, café features, and brewing tips.</td>
             </tr>
             <tr>
-              <td>Open Library</td>
-              <td>Digital library with millions of books to borrow or read.</td>
+              <td>Home Grounds</td>
+              <td>Brewing tutorials, gear reviews, and coffee recipes.</td>
             </tr>
           </tbody>
         </table>
@@ -116,7 +106,7 @@ function ContactPage() {
       <section className="map">
         <h2>Find Us</h2>
         <iframe
-          src="https://maps.google.com/maps?q=National%20Library%20of%20the%20Philippines&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=Starbucks%20Reserve%20Roastery%20Seattle&t=&z=13&ie=UTF8&iwloc=&output=embed"
           width="100%"
           height="300"
           title="map"
@@ -126,9 +116,9 @@ function ContactPage() {
       <section className="external-links">
         <h2>Explore More</h2>
         <ul>
-          <li><a href="https://www.gutenberg.org/" target="_blank" rel="noreferrer">Project Gutenberg</a></li>
-          <li><a href="https://www.goodreads.com/" target="_blank" rel="noreferrer">Goodreads</a></li>
-          <li><a href="https://openlibrary.org/" target="_blank" rel="noreferrer">Open Library</a></li>
+          <li><a href="https://www.perfectdailygrind.com/" target="_blank" rel="noreferrer">Perfect Daily Grind</a></li>
+          <li><a href="https://sprudge.com/" target="_blank" rel="noreferrer">Sprudge</a></li>
+          <li><a href="https://www.homegrounds.co/" target="_blank" rel="noreferrer">Home Grounds</a></li>
         </ul>
       </section>
 
@@ -137,8 +127,8 @@ function ContactPage() {
       </button>
 
       <footer>
-        <p>Contact: email@example.com | Phone: (000) 000-0000</p>
-        <p>© 2026 Reading Blog</p>
+        <p>Contact: coffee@example.com | Phone: (000) 000-0000</p>
+        <p>© 2026 Coffee Shop Blog</p>
       </footer>
     </div>
   );

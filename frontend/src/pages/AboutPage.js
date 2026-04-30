@@ -1,32 +1,31 @@
 import React, { useState, useEffect } from "react";
 import "../style.css";
-import { NavLink } from "react-router-dom";
 
 function AboutPage() {
   const quiz = [
     {
-      q: "Who wrote 'Romeo and Juliet'?",
-      a: ["William Shakespeare", "Charles Dickens", "Jane Austen", "Mark Twain"],
+      q: "Which country is famous for espresso?",
+      a: ["Italy", "Brazil", "Japan", "France"],
       correct: 0
     },
     {
-      q: "What is the term for a book’s list of chapters?",
-      a: ["Index", "Glossary", "Table of Contents", "Foreword"],
-      correct: 2
-    },
-    {
-      q: "Which genre is known for magical worlds and creatures?",
-      a: ["Fantasy", "Mystery", "Biography", "Non-fiction"],
+      q: "What does 'latte' mean in Italian?",
+      a: ["Milk", "Strong", "Foam", "Sweet"],
       correct: 0
     },
     {
-      q: "What do you call a book that teaches you how to cook?",
-      a: ["Cookbook", "Novel", "Anthology", "Manual"],
+      q: "Which bean variety is known for strong flavor?",
+      a: ["Arabica", "Robusta", "Liberica", "Excelsa"],
+      correct: 1
+    },
+    {
+      q: "What is the main ingredient in cappuccino?",
+      a: ["Milk foam", "Chocolate", "Tea leaves", "Honey"],
       correct: 0
     },
     {
-      q: "Which country invented printing with movable type?",
-      a: ["China", "Germany", "USA", "Egypt"],
+      q: "Which country is credited with discovering coffee?",
+      a: ["Ethiopia", "Colombia", "Turkey", "USA"],
       correct: 0
     }
   ];
@@ -82,41 +81,32 @@ function AboutPage() {
   return (
     <div>
       <header>
-        <div className="logo">📚 Reading Blog</div>
-        <nav>
-          <ul className="nav-menu">
-            <li><NavLink to="/home" className={({isActive}) => isActive ? "active" : ""}>Home</NavLink></li>
-            <li><NavLink to="/about" className={({isActive}) => isActive ? "active" : ""}>About</NavLink></li>
-            <li><NavLink to="/contact" className={({isActive}) => isActive ? "active" : ""}>Contact</NavLink></li>
-            <li><NavLink to="/register" className={({isActive}) => isActive ? "active" : ""}>Register</NavLink></li>
-          </ul>
-        </nav>
       </header>
 
       <main>
         <section className="about-section">
-          <h2 style={{ textAlign: "center" }}>Why I Love Reading</h2>
+          <h2 style={{ textAlign: "center" }}>Why I Love Coffee</h2>
           <p>
-            Reading opens doors to new worlds, ideas, and perspectives. The smell of fresh pages, the thrill of a plot twist, and the wisdom hidden in words make every book unforgettable.
+            Coffee awakens the senses and brings people together. The aroma of freshly brewed beans, the warmth of a cup in hand, and the stories shared over coffee make every sip unforgettable.
           </p>
         </section>
 
         <section className="about-section">
-          <h2 style={{ textAlign: "center" }}>My Reading Journey</h2>
+          <h2 style={{ textAlign: "center" }}>My Coffee Journey</h2>
           <p>
-            I began with simple storybooks, gradually exploring classics and modern novels. Over time, reading became my passion and a community I wanted to share with others.
+            I started with instant coffee, then discovered espresso and specialty brews. Over time, coffee became my passion and inspired me to build this community blog.
           </p>
           <ol>
-            <li>Started with fairy tales and comics</li>
-            <li>Discovered Shakespeare and world literature</li>
-            <li>Explored fantasy and science fiction</li>
-            <li>Joined local book clubs</li>
-            <li>Dreamed of building this reading blog</li>
+            <li>First tasted instant coffee at home</li>
+            <li>Discovered espresso and cappuccino</li>
+            <li>Explored brewing methods like pour‑over and cold brew</li>
+            <li>Joined local cafés and coffee meetups</li>
+            <li>Dreamed of building this coffee shop blog</li>
           </ol>
         </section>
 
         <blockquote style={{ textAlign: "center" }}>
-          “A reader lives a thousand lives before he dies.” – George R.R. Martin
+          “Coffee is a language in itself.” – Jackie Chan
         </blockquote>
       </main>
 
@@ -153,8 +143,8 @@ function AboutPage() {
       </button>
 
       <footer>
-        <p>Contact: email@example.com | Phone: (000) 000-0000</p>
-        <p>© 2026 Reading Blog</p>
+        <p>Contact: coffee@example.com | Phone: (000) 000-0000</p>
+        <p>© 2026 Coffee Shop Blog</p>
       </footer>
     </div>
   );
